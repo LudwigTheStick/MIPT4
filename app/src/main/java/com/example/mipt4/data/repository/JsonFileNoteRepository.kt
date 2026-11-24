@@ -1,18 +1,20 @@
 package com.example.mipt4.data.repository
 
 import android.content.Context
+import android.util.AtomicFile
+import android.util.Log
 import com.example.mipt4.data.model.Note
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
-import java.io.FileInputStream
 import java.io.FileOutputStream
 
 class JsonFileNoteRepository(context: Context) : NoteRepository {
-    private val file = File(context.applicationContext.filesDir, FILE_NAME)
+    private val atomicFile = AtomicFile(File(context.applicationContext.filesDir, FILE_NAME))
     private val lock = Any()
 
     companion object {
+        private const val TAG = "JsonFileNoteRepository"
         private const val FILE_NAME = "notes.json"
         private const val KEY_ID = "id"
         private const val KEY_TITLE = "title"
@@ -22,12 +24,12 @@ class JsonFileNoteRepository(context: Context) : NoteRepository {
 
     override fun getAllNotes(): List<Note> = synchronized(lock) {
         val notes = mutableListOf<Note>()
-        if (!file.exists()) {
+        if (!atomicFile.baseFile.exists()) {
             return notes
         }
 
         try {
-            val jsonString = FileInputStream(file).bufferedReader().use { it.readText() }
+            val jsonString = atomicFile.openRead().bufferedReader().use { it.readText() }
             if (jsonString.isBlank()) {
                 return notes
             }
@@ -45,7 +47,7 @@ class JsonFileNoteRepository(context: Context) : NoteRepository {
                 )
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.e(TAG, "Error reading notes from JSON file", e)
         }
 
         // Sort by updatedAt descending
@@ -94,24 +96,30 @@ class JsonFileNoteRepository(context: Context) : NoteRepository {
     }
 
     private fun writeNotesToFile(notes: List<Note>): Boolean {
-        return try {
-            val jsonArray = JSONArray()
-            for (note in notes) {
-                val jsonObject = JSONObject().apply {
-                    put(KEY_ID, note.id)
-                    put(KEY_TITLE, note.title)
-                    put(KEY_CONTENT, note.content)
-                    put(KEY_UPDATED_AT, note.updatedAt)
-                }
-                jsonArray.put(jsonObject)
+        val jsonArray = JSONArray()
+        for (note in notes) {
+            val jsonObject = JSONObject().apply {
+                put(KEY_ID, note.id)
+                put(KEY_TITLE, note.title)
+                put(KEY_CONTENT, note.content)
+                put(KEY_UPDATED_AT, note.updatedAt)
             }
+            jsonArray.put(jsonObject)
+        }
 
-            FileOutputStream(file).bufferedWriter().use { writer ->
-                writer.write(jsonArray.toString(2))
-            }
+        var fos: FileOutputStream? = null
+        return try {
+            fos = atomicFile.startWrite()
+            val writer = fos.bufferedWriter()
+            writer.write(jsonArray.toString(2))
+            writer.flush()
+            atomicFile.finishWrite(fos)
             true
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.e(TAG, "Failed to write notes atomically to JSON file", e)
+            if (fos != null) {
+                atomicFile.failWrite(fos)
+            }
             false
         }
     }
