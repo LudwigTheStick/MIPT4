@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">Užrašai</string>
+
+    <!-- Saugyklos pasirinkimas -->
+    <string name="storage_label">Saugykla:</string>
+    <string name="storage_sqlite">SQLite (Pirminė)</string>
+    <string name="storage_json">JSON failas (Antrinė)</string>
+    <string name="storage_switched_to_sqlite">Pasirinkta SQLite saugykla</string>
+    <string name="storage_switched_to_json">Pasirinkta JSON failo saugykla</string>
+
+    <!-- Sinchronizacija -->
+    <string name="action_sync">Sinchronizuoti</string>
+    <string name="sync_success">Sinchronizuota: iš viso %1$d užrašų (%2$d į SQLite, %3$d į JSON)</string>
+    <string name="sync_failed">Sinchronizavimas nepavyko</string>
+
+    <!-- Pagrindinis sąrašas -->
+    <string name="no_notes">Užrašų nėra. Paspauskite +, kad sukurtumėte naują.</string>
+    <string name="add_note">Pridėti užrašą</string>
+    <string name="last_updated">Atnaujinta: %1$s</string>
+
+    <!-- Užrašo kūrimo/redagavimo langas -->
+    <string name="title_new_note">Naujas užrašas</string>
+    <string name="title_edit_note">Redaguoti užrašą</string>
+    <string name="hint_title">Pavadinimas</string>
+    <string name="hint_content">Turinys</string>
+    <string name="action_save">Išsaugoti</string>
+    <string name="action_delete">Ištrinti</string>
+
+    <!-- Validacija -->
+    <string name="error_title_empty">Pavadinimas negali būti tuščias</string>
+    <string name="error_content_empty">Turinys negali būti tuščias</string>
+    <string name="error_fields_required">Užpildykite pavadinimą ir turinį</string>
+
+    <!-- Trynimo patvirtinimo dialogas -->
+    <string name="dialog_delete_title">Ištrinti užrašą</string>
+    <string name="dialog_delete_message">Ar tikrai norite ištrinti šį užrašą?</string>
+    <string name="dialog_confirm">Ištrinti</string>
+    <string name="dialog_cancel">Atšaukti</string>
+
+    <!-- Pranešimai / grįžtamasis ryšys -->
+    <string name="note_saved">Užrašas sėkmingai išsaugotas</string>
+    <string name="note_deleted">Užrašas ištrintas</string>
+    <string name="error_saving_note">Nepavyko išsaugoti užrašo</string>
+    <string name="error_deleting_note">Nepavyko ištrinti užrašo</string>
+</resources>

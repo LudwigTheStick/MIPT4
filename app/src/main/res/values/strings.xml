@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">Notes</string>
+
+    <!-- Storage selection -->
+    <string name="storage_label">Storage:</string>
+    <string name="storage_sqlite">SQLite (Primary)</string>
+    <string name="storage_json">JSON File (Secondary)</string>
+    <string name="storage_switched_to_sqlite">Switched to SQLite</string>
+    <string name="storage_switched_to_json">Switched to JSON File</string>
+
+    <!-- Sync -->
+    <string name="action_sync">Sync</string>
+    <string name="sync_success">Synchronized: %1$d notes in total (%2$d to SQLite, %3$d to JSON)</string>
+    <string name="sync_failed">Synchronization failed</string>
+
+    <!-- Main List Screen -->
+    <string name="no_notes">No notes found. Tap + to add one.</string>
+    <string name="add_note">Add Note</string>
+    <string name="last_updated">Updated: %1$s</string>
+
+    <!-- Note Edit Screen -->
+    <string name="title_new_note">New Note</string>
+    <string name="title_edit_note">Edit Note</string>
+    <string name="hint_title">Title</string>
+    <string name="hint_content">Content</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+
+    <!-- Validation -->
+    <string name="error_title_empty">Title cannot be empty</string>
+    <string name="error_content_empty">Content cannot be empty</string>
+    <string name="error_fields_required">Please fill in both title and content</string>
+
+    <!-- Delete confirmation dialog -->
+    <string name="dialog_delete_title">Delete Note</string>
+    <string name="dialog_delete_message">Are you sure you want to delete this note?</string>
+    <string name="dialog_confirm">Delete</string>
+    <string name="dialog_cancel">Cancel</string>
+
+    <!-- Toasts / Feedback -->
+    <string name="note_saved">Note saved successfully</string>
+    <string name="note_deleted">Note deleted</string>
+    <string name="error_saving_note">Failed to save note</string>
+    <string name="error_deleting_note">Failed to delete note</string>
+</resources>
